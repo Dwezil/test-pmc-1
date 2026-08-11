@@ -1,0 +1,52 @@
+api_version = "2026-07"
+
+[[extensions]]
+uid = "be7428e1-ffcd-2385-4adc-81ece9b8cf9a88fffd41"
+type = "ui_extension"
+name = "Wire Transfer"
+handle = "wire-transfer"
+
+# One module per target: 2026-07 requires each target to point at its own file
+# with a default export, so the `export = "..."` form is gone.
+
+[[extensions.targeting]]
+module = "./src/ThankYouBlock.jsx"
+target = "purchase.thank-you.block.render"
+
+[[extensions.targeting]]
+module = "./src/CheckoutBlock.jsx"
+target = "purchase.checkout.block.render"
+
+[extensions.capabilities]
+api_access = true
+
+[[extensions.metafields]]
+namespace = "sdg:translations"
+key = "wire_transfer"
+
+[extensions.settings]
+  [[extensions.settings.fields]]
+    key = "enable"
+    type = "boolean"
+    name = "Enable Block"
+    description = "Enable the block"
+  [[extensions.settings.fields]]
+    key = "account"
+    type = "single_line_text_field"
+    name = "Account"
+  [[extensions.settings.fields]]
+    key = "owner"
+    type = "single_line_text_field"
+    name = "Owner"
+  [[extensions.settings.fields]]
+    key = "iban"
+    type = "single_line_text_field"
+    name = "IBAN (Include spaces)"
+  [[extensions.settings.fields]]
+    key = "swift_bic"
+    type = "single_line_text_field"
+    name = "SWIFT / BIC"
+  [[extensions.settings.fields]]
+    key = "example_order_id"
+    type = "single_line_text_field"
+    name = "Example Order ID"

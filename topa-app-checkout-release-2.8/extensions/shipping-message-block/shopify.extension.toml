@@ -1,0 +1,36 @@
+api_version = "2026-07"
+
+[[extensions]]
+name = "Shipping Message Block"
+handle = "shipping-message-block"
+uid = "44eee71e-3f2d-faaa-101f-c3cbbcf72953608c160f"
+type = "ui_extension"
+
+[[extensions.targeting]]
+module = "./src/Checkout.jsx"
+target = "purchase.checkout.shipping-option-list.render-before"
+
+[extensions.capabilities]
+api_access = true
+
+# Shop Metafields
+[[extensions.metafields]]
+namespace = "apple"
+key = "apl_ShippingMessages"
+
+# Product Metafields
+[[extensions.metafields]]
+namespace = "apple"
+key = "apl_EligibileForPreOrder"
+[[extensions.metafields]]
+namespace = "apple"
+key = "apl_PreOrderMessage"
+[[extensions.metafields]]
+namespace = "apple"
+key = "apl_cto_Product"
+[[extensions.metafields]]
+namespace = "apple"
+key = "apl_PreOrdersDatetime"
+[[extensions.metafields]]
+namespace = "apple"
+key = "apl_LaunchDatetime"

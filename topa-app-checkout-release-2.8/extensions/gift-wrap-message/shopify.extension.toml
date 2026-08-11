@@ -1,0 +1,31 @@
+api_version = "2026-07"
+
+[[extensions]]
+uid = "93af4003-76e4-d99e-f5fa-e9c8f0c4122a5d1a1d16"
+type = "ui_extension"
+name = "Gift Message"
+handle = "gift-wrap-message"
+
+[[extensions.targeting]]
+module = "./src/Checkout.jsx"
+target = "purchase.checkout.block.render"
+
+[extensions.capabilities]
+api_access = true
+
+[[extensions.metafields]]
+namespace = "sdg:translations"
+key = "gift_message"
+
+[extensions.settings]
+  [[extensions.settings.fields]]
+  key = "message_limit"
+  type = "number_integer"
+  name = "Message Character limit"
+  description = "Set the character limit for the gift message"
+
+  [[extensions.settings.fields]]
+  key = "debug_mode"
+  type = "boolean"
+  name = "Debug Mode"
+  description = "Enable debug mode to see console logs"

@@ -1,0 +1,52 @@
+query CartTransformRunInput {
+   cart {
+    lines {
+      id
+      quantity
+      cost {
+        amountPerQuantity {
+          amount
+        }
+      }
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          id
+          product {
+            title
+          }
+        }
+      }
+      bundleId: attribute(key: "_bundle_uuid") {
+        value
+      }
+      bundleTitle: attribute(key: "_bundle_title") {
+        value
+      }
+      bundlePrice: attribute(key: "_bundle_price") {
+        value
+      }
+      bundleItem1Id: attribute(key: "_bundle_item_1_id") {
+        value
+      }
+      bundleItem2Id: attribute(key: "_bundle_item_2_id") {
+        value
+      }
+      bundleItem3Id: attribute(key: "_bundle_item_3_id") {
+        value
+      }
+      bundleCustomPricing1: attribute(key: "_bundle_item_1_price") {
+        value
+      }
+      bundleCustomPricing2: attribute(key: "_bundle_item_2_price") {
+        value
+      }
+      bundleCustomPricing3: attribute(key: "_bundle_item_3_price") {
+        value
+      }
+      bundleHeroUUID: attribute(key: "_uuid") {
+        value
+      }
+    }
+  }
+}

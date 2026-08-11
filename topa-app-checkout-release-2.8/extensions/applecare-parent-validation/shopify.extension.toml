@@ -1,0 +1,14 @@
+api_version = "2026-07"
+
+[[extensions]]
+name = "Applecare Parent Validation"
+handle = "applecare-parent-validation"
+uid = "49b23786-0f75-6486-dd51-96153bc71c7e1d1faee4"
+type = "ui_extension"
+
+[[extensions.targeting]]
+module = "./src/Checkout.tsx"
+target = "purchase.checkout.block.render"
+
+[extensions.capabilities]
+api_access = true

@@ -1,0 +1,35 @@
+api_version = "2026-07"
+
+[[extensions]]
+uid = "7ef3d226-547a-c5c8-a8a2-5e642a8784b63d700d2b"
+type = "ui_extension"
+name = "Personal Pickup Info"
+handle = "personal-pickup-info"
+
+[[extensions.targeting]]
+module = "./src/CheckoutBlock.jsx"
+target = "purchase.checkout.block.render"
+
+[[extensions.targeting]]
+module = "./src/PickupLocationForm.jsx"
+target = "purchase.checkout.pickup-location-list.render-after"
+
+[[extensions.targeting]]
+module = "./src/ShippingOptionCleanup.jsx"
+target = "purchase.checkout.shipping-option-list.render-after"
+
+[[extensions.targeting]]
+module = "./src/ThankYouBlock.jsx"
+target = "purchase.thank-you.block.render"
+
+[[extensions.targeting]]
+module = "./src/OrderStatusBlock.jsx"
+target = "customer-account.order-status.block.render"
+
+[extensions.capabilities]
+block_progress = true
+api_access = true
+
+[[extensions.metafields]]
+namespace = "sdg:translations"
+key = "personal_pickup_info"

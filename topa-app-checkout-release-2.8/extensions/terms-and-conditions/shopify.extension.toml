@@ -1,0 +1,26 @@
+api_version = "2026-07"
+
+[[extensions]]
+uid = "1bacbc2c-0a83-2afd-92b7-1ff5b4e22589cf7afc8c"
+type = "ui_extension"
+name = "Terms and Conditions"
+handle = "terms-and-conditions"
+
+[[extensions.targeting]]
+module = "./src/Checkout.jsx"
+target = "purchase.checkout.block.render"
+
+[extensions.capabilities]
+block_progress = true
+api_access = true
+
+[[extensions.metafields]]
+namespace = "sdg:translations"
+key = "terms_conditions"
+
+[extensions.settings]
+  [[extensions.settings.fields]]
+    key = "enable"
+    type = "boolean"
+    name = "Enable Block"
+    description = "Enable the block"

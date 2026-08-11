@@ -1,0 +1,25 @@
+api_version = "2026-07"
+
+[[extensions]]
+uid = "d28b19ab-7bce-16b8-3d72-2ee7fac2b76006b92efe"
+type = "ui_extension"
+name = "Trade In Block"
+handle = "trade-in-block"
+
+[[extensions.targeting]]
+module = "./src/Checkout.jsx"
+target = "purchase.checkout.block.render"
+
+[extensions.capabilities]
+api_access = true
+
+[[extensions.metafields]]
+namespace = "sdg:translations"
+key = "trade-in"
+
+[extensions.settings]
+  [[extensions.settings.fields]]
+    key = "enable"
+    type = "boolean"
+    name = "Enable Block"
+    description = "Enable the block"

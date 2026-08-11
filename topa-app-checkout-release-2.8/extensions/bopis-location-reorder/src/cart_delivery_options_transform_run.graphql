@@ -1,0 +1,13 @@
+query CartDeliveryOptionsTransformRunInput {
+  cart {
+    attribute(key: "_selected_location") {
+      value
+    }
+    deliveryGroups {
+      deliveryOptions {
+        handle
+        title
+      }
+    }
+  }
+}

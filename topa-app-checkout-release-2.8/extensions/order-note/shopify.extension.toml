@@ -1,0 +1,25 @@
+api_version = "2026-07"
+
+[[extensions]]
+uid = "c7d183e2-507b-6ecf-2779-36c6781454d1049beefd"
+type = "ui_extension"
+name = "Order Note"
+handle = "order-note"
+
+[[extensions.targeting]]
+module = "./src/Checkout.jsx"
+target = "purchase.checkout.block.render"
+
+[extensions.capabilities]
+api_access = true
+
+[[extensions.metafields]]
+namespace = "sdg:translations"
+key = "order_note"
+
+[extensions.settings]
+  [[extensions.settings.fields]]
+    key = "enable"
+    type = "boolean"
+    name = "Enable Block"
+    description = "Enable the block"

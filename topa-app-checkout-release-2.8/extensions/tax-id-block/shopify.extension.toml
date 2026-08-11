@@ -1,0 +1,25 @@
+api_version = "2026-07"
+
+[[extensions]]
+uid = "a5496e16-2ea1-02d6-6e22-a6605edc189dd546e3cd"
+type = "ui_extension"
+name = "ID/Tax Validation"
+handle = "tax-id-block"
+
+[[extensions.targeting]]
+module = "./src/Checkout.jsx"
+target = "purchase.checkout.block.render"
+
+[extensions.capabilities]
+block_progress = true
+api_access = true
+
+[[extensions.metafields]]
+namespace = "sdg:translations"
+key = "tax_id"
+
+[extensions.settings]
+  [[extensions.settings.fields]]
+    type = "boolean"
+    key = "enable_validation"
+    name = "Enable ID Dropdown List"

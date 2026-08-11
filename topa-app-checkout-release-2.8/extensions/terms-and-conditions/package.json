@@ -1,0 +1,19 @@
+{
+  "name": "terms-and-conditions",
+  "private": true,
+  "version": "1.0.0",
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "vitest"
+  },
+  "dependencies": {
+    "preact": "^10.10.x",
+    "@preact/signals": "^2.3.x",
+    "@shopify/ui-extensions": "2026.7.x"
+  },
+  "devDependencies": {
+    "@testing-library/preact": "^3.2.x",
+    "happy-dom": "^20.11.x",
+    "vitest": "^2.1.9"
+  }
+}

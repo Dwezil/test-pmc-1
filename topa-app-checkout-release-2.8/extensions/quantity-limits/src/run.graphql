@@ -1,0 +1,27 @@
+query RunInput {
+  cart {
+    lines {
+      quantity
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          product {
+            metafield(namespace: "apple", key: "apl_QuantityLimit") {
+              value
+            }
+          }
+        }
+      }
+    }
+  }
+  localization {
+    language {
+      isoCode
+    }
+  }
+  shop {
+    metafield(namespace: "sdg:translations", key: "quantity_limit") {
+      value
+    }
+  }
+}

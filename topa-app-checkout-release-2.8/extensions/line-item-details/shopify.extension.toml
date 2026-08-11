@@ -1,0 +1,29 @@
+api_version = "2026-07"
+
+[[extensions]]
+uid = "8b952e54-0734-258c-d377-d0866a75ca406d094879"
+type = "ui_extension"
+name = "Custom Line Item Details"
+handle = "line-item-details"
+
+# One module per target: 2026-07 requires each target to point at its own file
+# with a default export, so the `export = "..."` form is gone.
+
+[[extensions.targeting]]
+module = "./src/CheckoutLine.jsx"
+target = "purchase.checkout.cart-line-item.render-after"
+
+[[extensions.targeting]]
+module = "./src/ThankYouLine.jsx"
+target = "purchase.thank-you.cart-line-item.render-after"
+
+[[extensions.targeting]]
+module = "./src/OrderStatusLine.jsx"
+target = "customer-account.order-status.cart-line-item.render-after"
+
+[extensions.capabilities]
+api_access = true
+
+[[extensions.metafields]]
+namespace = "sdg:translations"
+key = "line_item"

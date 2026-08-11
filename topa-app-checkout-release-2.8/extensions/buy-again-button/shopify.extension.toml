@@ -1,0 +1,16 @@
+api_version = "2026-07"
+
+[[extensions]]
+name = "Buy again button"
+handle = "buy-again-button"
+type = "ui_extension"
+uid = "ef2d0136-51a7-d7ab-2996-a6a8e820de3bbee37560"
+
+[[extensions.targeting]]
+module = "./src/OrderStatusBlock.jsx"
+target = "customer-account.order-status.block.render"
+
+[extensions.capabilities]
+api_access = true
+
+# network_access = true

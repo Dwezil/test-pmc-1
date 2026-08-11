@@ -1,0 +1,59 @@
+query Input {
+  cart {
+    lines {
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          product {
+            isCTOorMPN: metafield(namespace: "apple", key: "apl_cto_Product") {
+              value
+            }
+            isPreOrder: metafield(namespace: "apple", key: "apl_EligibileForPreOrder") {
+              value
+            }
+            pickupMessages: metafield(namespace: "apple", key: "apl_PickupMessages") {
+              jsonValue
+            }
+          }
+        }
+      }
+      bundleUUID: attribute(key: "_bundle_uuid") {
+        value
+      }
+      preOrderAttr: attribute(key: "_preOrder") {
+        value
+      }
+    }
+  }
+  fulfillmentGroups {
+    inventoryLocationHandles
+    lines {
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          product {
+            productType
+          }
+        }
+      }
+    }
+  }
+  localization {
+    language {
+      isoCode
+    }
+  }
+  locations {
+    handle
+    name
+    localPickup {
+      enabled
+    }
+    enableToggles: metafield(namespace: "apple", key: "apl_EnableToggles") {
+      jsonValue
+    }
+    pickupMessages: metafield(namespace: "apple", key: "apl_PickupMessages") {
+      jsonValue
+    }
+  }
+}

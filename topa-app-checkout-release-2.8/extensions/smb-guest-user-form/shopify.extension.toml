@@ -1,0 +1,19 @@
+api_version = "2026-07"
+
+[[extensions]]
+name = "SMB Guest User Form"
+handle = "smb-guest-user-form"
+uid = "5681068f-8439-4327-8ba1-98253f1bcc4b4f295962"
+type = "ui_extension"
+
+[[extensions.targeting]]
+module = "./src/Checkout.tsx"
+target = "purchase.checkout.block.render"
+
+[extensions.capabilities]
+block_progress = true
+api_access = true
+
+[[extensions.metafields]]
+namespace = "sdg:translations"
+key = "smb_guest_user_form"

@@ -1,0 +1,29 @@
+api_version = "2026-07"
+
+[[extensions]]
+uid = "d8c19f3c-20c4-23d9-c7f7-24d1312dad8e18609820"
+type = "ui_extension"
+name = "Checkout Attributes Block"
+handle = "checkout-attributes-block"
+
+[[extensions.targeting]]
+module = "./src/ThankYouBlock.jsx"
+target = "purchase.thank-you.block.render"
+
+[[extensions.targeting]]
+module = "./src/OrderStatusBlock.jsx"
+target = "customer-account.order-status.block.render"
+
+[extensions.capabilities]
+api_access = true
+
+[[extensions.metafields]]
+namespace = "sdg:translations"
+key = "checkout_attributes_block"
+
+[extensions.settings]
+  [[extensions.settings.fields]]
+    key = "enable"
+    type = "boolean"
+    name = "Enable Block"
+    description = "Enable the block"

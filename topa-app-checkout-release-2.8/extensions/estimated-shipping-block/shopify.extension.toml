@@ -1,0 +1,25 @@
+api_version = "2026-07"
+
+[[extensions]]
+uid = "3407e388-82f8-cce6-5622-956944a70c0a5ba25252"
+type = "ui_extension"
+name = "Estimated Shipping"
+handle = "estimated-shipping-block"
+
+[[extensions.targeting]]
+module = "./src/Checkout.jsx"
+target = "purchase.checkout.block.render"
+
+[extensions.capabilities]
+api_access = true
+
+[[extensions.metafields]]
+namespace = "sdg:translations"
+key = "estimated_shipping"
+
+[extensions.settings]
+  [[extensions.settings.fields]]
+    key = "enable"
+    type = "boolean"
+    name = "Enable Block"
+    description = "Enable the block"

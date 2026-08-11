@@ -1,0 +1,14 @@
+api_version = "2026-07"
+
+[[extensions]]
+name = "Link to the Cart"
+handle = "checkout-cart-link-ui"
+type = "ui_extension"
+uid = "702b1ab9-75f7-49a5-77a0-0a5ac4dbb36e2d1b3c50"
+
+[[extensions.targeting]]
+module = "./src/Checkout.jsx"
+target = "purchase.checkout.header.render-after"
+
+[extensions.capabilities]
+api_access = true

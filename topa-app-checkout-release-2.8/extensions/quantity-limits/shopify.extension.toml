@@ -1,0 +1,22 @@
+api_version = "2026-07"
+
+[[extensions]]
+handle = "quantity-limits"
+name = "Quantity Limits"
+description = "Enforce quantity limits at Cart and Checkout"
+uid = "32f4c2f4-056b-524a-81f4-d0119d31749484949945"
+type = "function"
+
+  [[extensions.targeting]]
+  target = "purchase.validation.run"
+  input_query = "src/run.graphql"
+  export = "run"
+
+  [extensions.build]
+  command = ""
+  path = "dist/function.wasm"
+  watch = ['src/**/*.js']
+
+  [extensions.ui.paths]
+  create = "/"
+  details = "/"

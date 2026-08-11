@@ -1,0 +1,18 @@
+api_version = "2026-07"
+
+[[extensions]]
+name = "Pickup Location Confirmation Message Block"
+handle = "pickup-confirmation-message"
+uid = "2ff8bf1c-b17a-637b-db9c-ca486ff9b64cbb5aed50"
+type = "ui_extension"
+
+[[extensions.targeting]]
+module = "./src/Checkout.jsx"
+target = "purchase.checkout.pickup-location-list.render-before"
+
+[extensions.capabilities]
+api_access = true
+
+[[extensions.metafields]]
+namespace = "sdg:translations"
+key = "pickup_location_confirmation_message"

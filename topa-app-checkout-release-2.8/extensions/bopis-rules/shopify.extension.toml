@@ -1,0 +1,18 @@
+api_version = "unstable"
+
+[[extensions]]
+handle = "bopis-rules"
+name = "BOPIS Rules"
+description = "Manages in store pickup locations"
+uid = "aa352810-648c-25cb-420d-c1b0703630a01a70d12e"
+type = "function"
+
+  [[extensions.targeting]]
+  target = "purchase.local-pickup-delivery-option-generator.run"
+  input_query = "src/run.graphql"
+  export = "run"
+
+  [extensions.build]
+  command = ""
+  path = "dist/function.wasm"
+  watch = ['src/**/*.js']

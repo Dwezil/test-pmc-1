@@ -1,0 +1,25 @@
+api_version = "2026-07"
+
+[[extensions]]
+uid = "aa38b532-7749-d96f-332b-d21cebc9cc260b95cd91"
+type = "ui_extension"
+name = "Gift Wrap Product"
+handle = "gift-wrap-product"
+
+[[extensions.targeting]]
+module = "./src/Checkout.jsx"
+target = "purchase.checkout.block.render"
+
+[extensions.capabilities]
+api_access = true
+
+[[extensions.metafields]]
+namespace = "sdg:translations"
+key = "gift_wrap_product"
+
+[extensions.settings]
+  [[extensions.settings.fields]]
+  type = "variant_reference"
+  key = "giftWrapVariantId"
+  name = "Gift Wrap Variant"
+  description = "Select the variant that represents the gift wrap product."

@@ -1,0 +1,38 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "48daaf1cf43dbf01e258b27a063b752b"
+name = "APP-Stage"
+application_url = "https://app-checkout-epam.fly.dev"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+
+[webhooks]
+api_version = "2024-10"
+
+  [[webhooks.subscriptions]]
+  topics = [ "bulk_operations/finish" ]
+  uri = "/webhooks/app/bulk_operations_finish"
+
+  [[webhooks.subscriptions]]
+  topics = [ "orders/create" ]
+  uri = "/webhooks/app/order_created"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/scopes_update" ]
+  uri = "/webhooks/app/scopes_update"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/uninstalled" ]
+  uri = "/webhooks/app/uninstalled"
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "read_customer_events,read_files,read_inventory,read_locations,read_orders,read_themes,write_checkout_branding_settings,write_customers,write_pixels,write_products,write_delivery_customizations"
+
+[auth]
+redirect_urls = ["https://app-checkout-epam.fly.dev/auth/callback", "https://app-checkout-epam.fly.dev/auth/shopify/callback", "https://app-checkout-epam.fly.dev/api/auth/callback"]
+
+[pos]
+embedded = false
